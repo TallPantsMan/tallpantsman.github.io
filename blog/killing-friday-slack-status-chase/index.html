@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Killing the Friday Afternoon Status Chase: Automated Weekly Slack Status Reports</title>
+  <meta name="description" content="How 20–150 person agencies replace 4–6 hours of Friday Slack status chasing with automated Asana, Jira, and Google Sheets digests into Monday rollups.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1917'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='%23F5CBA7'%3ECH%3C/text%3E%3C/svg%3E">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://caulhaus.com/blog/killing-friday-slack-status-chase/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://caulhaus.com/blog/killing-friday-slack-status-chase/">
+  <meta property="og:title" content="Killing the Friday Afternoon Status Chase: Automated Weekly Slack Status Reports">
+  <meta property="og:description" content="How 20–150 person agencies replace 4–6 hours of Friday Slack status chasing with automated Asana, Jira, and Google Sheets digests into Monday rollups.">
+  <meta property="og:image" content="https://caulhaus.com/assets/images/about_hero.png">
+  <meta property="og:site_name" content="CaulHaus">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://caulhaus.com/blog/killing-friday-slack-status-chase/">
+  <meta name="twitter:title" content="Killing the Friday Afternoon Status Chase: Automated Weekly Slack Status Reports">
+  <meta name="twitter:description" content="How 20–150 person agencies replace 4–6 hours of Friday Slack status chasing with automated Asana, Jira, and Google Sheets digests into Monday rollups.">
+  <meta name="twitter:image" content="https://caulhaus.com/assets/images/about_hero.png">
+
+  <!-- JSON-LD Schemas for AI & Search Discovery (AEO/GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://caulhaus.com/#organization",
+        "name": "CaulHaus",
+        "legalName": "Caul Haus Group, Inc.",
+        "url": "https://caulhaus.com",
+        "logo": "https://caulhaus.com/assets/images/about_hero.png",
+        "description": "Custom capacity planning, resource allocation, and sales-to-delivery workflow automations built inside Google Workspace and existing project tools for 20–150 person agencies, consultancies, and professional services teams.",
+        "foundingDate": "2026",
+        "founder": {
+          "@id": "https://caulhaus.com/#founder"
+        },
+        "knowsAbout": [
+          "Agency Capacity Planning & Resource Allocation",
+          "Google Workspace & Google Apps Script Automation",
+          "Sales-to-Delivery CRM Handoffs",
+          "Utilization & Billable Bandwidth Modeling",
+          "Automated Project Status Rollups",
+          "Delivery Operations Engineering"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://caulhaus.com/#webpage",
+        "url": "https://caulhaus.com/blog/killing-friday-slack-status-chase/",
+        "name": "Killing the Friday Afternoon Status Chase: Automated Weekly Slack Status Reports",
+        "description": "How 20–150 person agencies replace 4–6 hours of Friday Slack status chasing with automated Asana, Jira, and Google Sheets digests into Monday rollups.",
+        "isPartOf": {
+          "@id": "https://caulhaus.com/#organization"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://caulhaus.com/#service",
+        "name": "CaulHaus Capacity & Delivery Operations Engineering",
+        "url": "https://caulhaus.com",
+        "priceRange": "$$",
+        "provider": {
+          "@id": "https://caulhaus.com/#organization"
+        },
+        "description": "Custom Google Workspace capacity planners, sales-to-delivery CRM automations, and weekly status rollup systems for agencies, consultancies, and multi-team organizations.",
+        "areaServed": "Global",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "CaulHaus Core Offerings",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "The 2-Week Workflow & Capacity Audit",
+                "description": "Two-week diagnostic mapping sales-to-delivery handoffs, quantifying spreadsheet and utilization time loss, delivering a prioritized roadmap, and deploying your first working automation prototype."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Capacity & System Build",
+                "description": "Four-to-six-week custom build of Google Workspace capacity planning engines, CRM closed-won project provisioning, and automated weekly status rollups."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Continuous Operations & Capacity Partner",
+                "description": "Monthly retained partnership covering roster and utilization calibration, API maintenance, and monthly workflow automation sprints."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://caulhaus.com/#founder",
+        "name": "Alex Herbstman",
+        "givenName": "Alex",
+        "familyName": "Herbstman",
+        "jobTitle": "Systems Architect & Founder",
+        "worksFor": {
+          "@id": "https://caulhaus.com/#organization"
+        },
+        "image": "https://caulhaus.com/assets/images/alex_herbstman.jpg",
+        "description": "Systems architect with over a decade of operational problem-solving and software integration experience, specializing in custom Google Workspace capacity engines and agency delivery automation.",
+        "knowsAbout": [
+          "Agency & Consultancy Delivery Operations",
+          "Resource & Capacity Planning Systems",
+          "Google Apps Script Engineering",
+          "CRM-to-Delivery Automation",
+          "Revenue & Pipeline Operations"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/alexherbstman",
+          "https://github.com/TallPantsMan"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://caulhaus.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is CaulHaus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CaulHaus (Caul Haus Group, Inc.) is a delivery operations and workflow automation studio led by founder Alex Herbstman. We help 20–150 person agencies, consultancies, and professional services firms replace fragile staffing and status spreadsheets with custom automations built directly inside Google Workspace, their CRM, and their project boards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why build capacity planning inside Google Workspace instead of buying PSA software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Traditional PSA and resource management tools cost $40–$60 per seat monthly and often fail because delivery teams resist adopting another standalone platform. Building custom Apps Script capacity planners and automations inside Google Workspace, Slack, and your existing CRM gives leadership real-time utilization visibility with zero new per-seat licensing fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is the ideal fit for CaulHaus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We work best with 20–150 person agencies, consultancies, implementation partners, and multi-team organizations running on Google Workspace whose PMs and operations leads spend hours every week manually reconciling staffing sheets, chasing Friday status updates, and copying closed-won deal data across tools."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a Workflow & Capacity Audit or Full Build take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our initial Workflow & Capacity Audit takes exactly 2 weeks and includes your first working automation prototype (with 100% of the audit fee credited if you proceed to a build within 30 days). A Full Capacity & System Build takes 4 to 6 weeks from kickoff to team rollout."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://caulhaus.com/blog/killing-friday-slack-status-chase/#article",
+        "headline": "Killing the Friday Afternoon Status Chase: Automated Weekly Slack Status Reports",
+        "description": "How 20–150 person agencies replace 4–6 hours of Friday Slack status chasing with automated Asana, Jira, and Google Sheets digests into Monday rollups.",
+        "datePublished": "Sun Dec 06 2026 19:00:00 GMT-0500 (Eastern Standard Time)",
+        "author": {
+          "@id": "https://caulhaus.com/#founder"
+        },
+        "publisher": {
+          "@id": "https://caulhaus.com/#organization"
+        },
+        "mainEntityOfPage": "https://caulhaus.com/blog/killing-friday-slack-status-chase/"
+      }
+    ]
+  }
+  </script>
+
+  <script>document.documentElement.classList.add('js-reveal');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles/tailwind.css?v=20261116">
+  <style>
+    /* Mobile nav transition */
+    #mobile-menu {
+      transition: all 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-on-background font-body-md antialiased min-h-screen flex flex-col selection:bg-electric-blue selection:text-white relative z-0">
+
+  <!-- Accessible Skip to Main Content Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2.5 focus:bg-electric-blue focus:text-white focus:rounded-xl focus:shadow-xl focus:font-body-md focus:text-sm focus:font-semibold focus:outline-none">
+    Skip to main content
+  </a>
+
+  <!-- STITCH_SHADER_START:ANIMATION_21 class="fixed inset-0 w-full h-full -z-10" -->
+  <div class="fixed inset-0 w-full h-full -z-10" style="display:block; pointer-events: none;">
+    <canvas id="shader-canvas-ANIMATION_21" style="display:block;width:100%;height:100%"></canvas>
+    <script>
+      (function() {
+        try {
+          const canvas = document.getElementById('shader-canvas-ANIMATION_21');
+          if (!canvas) return;
+          function syncSize() {
+            const w = canvas.clientWidth  || 1280;
+            const h = canvas.clientHeight || 720;
+            if (canvas.width !== w || canvas.height !== h) {
+              canvas.width  = w;
+              canvas.height = h;
+            }
+          }
+          if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(syncSize).observe(canvas);
+          }
+          syncSize();
+          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+          if (!gl) return;
+          const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+          const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+varying vec2 v_texCoord;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 m = u_mouse / u_resolution;
+    
+    float t = u_time * 0.15;
+    
+    // Base colors from Grounded Earthy Architectural palette (Warm Alabaster, Travertine & Clay)
+    vec3 color1 = vec3(0.969, 0.957, 0.933);  // Warm Alabaster (#F7F4EE)
+    vec3 color2 = vec3(0.925, 0.898, 0.855);  // Warm Travertine Sand (#ECE5DA)
+    vec3 color3 = vec3(0.945, 0.925, 0.890);  // Soft Limestone (#F1ECE3)
+    
+    // Interactive influence
+    float dist = distance(uv, m);
+    float active = smoothstep(0.5, 0.0, dist) * 0.2;
+    
+    // Flowing noise patterns
+    float n1 = sin(uv.x * 4.0 + t + active) * cos(uv.y * 3.0 - t);
+    float n2 = cos(uv.y * 5.0 + t * 0.7) * sin(uv.x * 2.5 - t * 1.2);
+    
+    vec3 color = mix(color1, color2, clamp(n1 * 0.5 + 0.5, 0.0, 1.0));
+    color = mix(color, color3, clamp(n2 * 0.35, 0.0, 1.0));
+    
+    // Subtle warm terracotta glow near mouse
+    color += vec3(0.72, 0.31, 0.16) * active * 0.06;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+          function cs(type, src) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+              console.warn("Shader compilation error:", gl.getShaderInfoLog(s));
+              return null;
+            }
+            return s;
+          }
+          const vsShader = cs(gl.VERTEX_SHADER, vs);
+          const fsShader = cs(gl.FRAGMENT_SHADER, fs);
+          if (!vsShader || !fsShader) return;
+
+          const prog = gl.createProgram();
+          gl.attachShader(prog, vsShader);
+          gl.attachShader(prog, fsShader);
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            console.warn("Shader program link error:", gl.getProgramInfoLog(prog));
+            return;
+          }
+          gl.useProgram(prog);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+          const pos = gl.getAttribLocation(prog, 'a_position');
+          gl.enableVertexAttribArray(pos);
+          gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+          const uTime = gl.getUniformLocation(prog, 'u_time');
+          const uRes = gl.getUniformLocation(prog, 'u_resolution');
+          const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+          let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+          window.addEventListener('mousemove', (event) => {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width && rect.height) {
+              const nx = (event.clientX - rect.left) / rect.width;
+              const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+              mouse.x = nx * canvas.width;
+              mouse.y = ny * canvas.height;
+            }
+          });
+
+          const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          let rafId = null;
+
+          function render(t) {
+            if (typeof ResizeObserver === 'undefined') syncSize();
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            if (uTime) gl.uniform1f(uTime, t * 0.001);
+            if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+            if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            if (!prefersReducedMotion && !document.hidden) {
+              rafId = requestAnimationFrame(render);
+            } else {
+              rafId = null;
+            }
+          }
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !prefersReducedMotion && rafId === null) {
+              rafId = requestAnimationFrame(render);
+            }
+          });
+
+          render(0);
+        } catch (e) {
+          console.warn("WebGL initialization failed:", e);
+        }
+      })();
+    </script>
+  </div>
+  <!-- STITCH_SHADER_END:ANIMATION_21 -->
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="bg-[#FAF8F4]/95 backdrop-blur-md w-full sticky top-0 z-[100] border-b border-outline-variant/50 shadow-2xs">
+    <nav class="flex justify-between items-center h-20 px-grid-margin max-w-container-max-width mx-auto" aria-label="Main Navigation">
+      <!-- Logo -->
+      <a class="font-headline-md text-headline-md font-bold text-deep-charcoal hover:opacity-90 transition-opacity shrink-0" href="/">
+        CaulHaus
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-7 xl:gap-8 whitespace-nowrap">
+        <!-- Solutions Dropdown -->
+        <div class="relative" id="services-dropdown">
+          <button id="services-btn" type="button" aria-expanded="false" aria-controls="services-menu" class="text-slate-800 font-medium hover:text-electric-blue transition-colors duration-200 font-body-md text-body-md flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue/50 rounded-lg px-1 py-0.5 cursor-pointer whitespace-nowrap">
+            Solutions
+            <svg id="services-arrow" class="w-4 h-4 transition-transform duration-200 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div id="services-menu" class="absolute top-full left-0 pt-2 w-80 z-50 transition-all duration-200 opacity-0 pointer-events-none invisible translate-y-1">
+            <div class="rounded-2xl bg-white border border-outline-variant/40 shadow-xl p-2.5 space-y-1 whitespace-normal">
+              <a href="/automation/" class="block px-4 py-3 rounded-xl hover:bg-electric-blue/5 transition-colors ">
+                <span class="font-body-md text-sm font-bold block text-deep-charcoal">Capacity &amp; Delivery Systems</span>
+                <span class="text-xs text-slate-gray font-light block mt-0.5">Google Workspace capacity planners &amp; status rollups</span>
+              </a>
+              <a href="/marketing/" class="block px-4 py-3 rounded-xl hover:bg-electric-blue/5 transition-colors ">
+                <span class="font-body-md text-sm font-bold block text-deep-charcoal">Sales-to-Delivery &amp; CRM</span>
+                <span class="text-xs text-slate-gray font-light block mt-0.5">Closed-won project provisioning &amp; speed-to-lead routing</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a class="text-slate-800 hover:text-electric-blue transition-colors duration-200 font-body-md text-body-md font-medium whitespace-nowrap " href="/services/">How We Work</a>
+        <a class="text-slate-800 hover:text-electric-blue transition-colors duration-200 font-body-md text-body-md font-medium whitespace-nowrap " href="/projects/">Results</a>
+        <a class="text-slate-800 hover:text-electric-blue transition-colors duration-200 font-body-md text-body-md font-medium whitespace-nowrap text-electric-blue font-semibold" href="/blog/">Articles</a>
+        <a class="text-slate-800 hover:text-electric-blue transition-colors duration-200 font-body-md text-body-md font-medium whitespace-nowrap " href="/about/">About Us</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden lg:block shrink-0">
+        <a class="bg-electric-blue text-white px-6 py-2.5 rounded-xl font-body-md text-sm font-semibold hover:bg-electric-blue/90 transition-all active:scale-95 shadow-sm whitespace-nowrap inline-block" href="/contact/?area=Audit">Request an Audit</a>
+      </div>
+
+      <!-- Mobile Button -->
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden text-deep-charcoal p-2 rounded-lg hover:bg-surface-gray focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue/50 cursor-pointer" aria-label="Toggle Menu">
+        <span id="menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden lg:hidden px-grid-margin pb-6 pt-3 border-t border-outline-variant/30 bg-white w-full shadow-lg">
+      <div class="flex flex-col gap-3.5 font-body-md text-base">
+        <span class="font-mono-label text-xs text-electric-blue uppercase tracking-widest mt-1 font-bold">Solutions</span>
+        <a class="pl-3 py-1 text-deep-charcoal" href="/automation/">Capacity &amp; Delivery Systems</a>
+        <a class="pl-3 py-1 text-deep-charcoal" href="/marketing/">Sales-to-Delivery &amp; CRM</a>
+        
+        <span class="font-mono-label text-xs text-electric-blue uppercase tracking-widest mt-2 font-bold">Engagement &amp; Proof</span>
+        <a class="pl-3 py-1 text-deep-charcoal" href="/services/">How We Work &amp; Scope</a>
+        <a class="pl-3 py-1 text-deep-charcoal" href="/projects/">Case Study &amp; Results</a>
+        <a class="pl-3 py-1 text-electric-blue font-semibold" href="/blog/">Articles &amp; Guides</a>
+        <a class="pl-3 py-1 text-deep-charcoal" href="/about/">About Us</a>
+        
+        <a class="bg-electric-blue text-white px-6 py-3.5 rounded-xl text-center mt-3 shadow-sm font-semibold text-sm" href="/contact/?area=Audit">
+          Request a 2-Week Audit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="main-content" class="flex-grow" tabindex="-1">
+    <div class="w-full pt-28 pb-20">
+  <div class="max-w-4xl mx-auto px-margin-mobile md:px-gutter">
+    
+    <!-- Breadcrumb -->
+    <div class="mb-8">
+      <a href="/blog/" class="inline-flex items-center gap-1.5 text-xs font-mono-label font-bold text-electric-blue hover:text-electric-blue/80 transition-colors uppercase tracking-wider">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span> Back to Articles
+      </a>
+    </div>
+
+    <!-- Article Header -->
+    <header class="mb-10 space-y-4">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="bg-electric-blue/10 text-electric-blue text-xs font-mono-label px-3 py-1 rounded-full font-bold uppercase tracking-wider">
+          DELIVERY-AUTOMATION
+        </span>
+        <span class="text-xs text-slate-400 font-mono-label">•</span>
+        <time class="text-xs text-slate-400 font-mono-label" datetime="Sun Dec 06 2026 19:00:00 GMT-0500 (Eastern Standard Time)">
+          December 7, 2026
+        </time>
+      </div>
+
+      <h1 class="font-display-md text-display-md font-bold text-deep-charcoal leading-tight">
+        Killing the Friday Afternoon Status Chase: Automated Weekly Slack Status Reports
+      </h1>
+
+      <!-- Author snippet -->
+      <div class="flex items-center gap-3.5 pt-4 border-t border-slate-100">
+        <img src="/assets/images/alex_herbstman.jpg" alt="Alex Herbstman" width="40" height="40" class="w-10 h-10 rounded-full object-cover object-top border border-[#D5CEC2] shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-body-md text-sm font-bold text-deep-charcoal">Alex Herbstman</span>
+            <span class="text-xs text-slate-400">·</span>
+            <a href="https://www.linkedin.com/in/alexherbstman" target="_blank" rel="noopener noreferrer" class="text-xs text-electric-blue hover:underline inline-flex items-center gap-0.5">
+              LinkedIn <span class="material-symbols-outlined text-[12px]">open_in_new</span>
+            </a>
+          </div>
+          <span class="text-xs text-slate-gray font-light">Founder &amp; Systems Architect, CaulHaus</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Article Body -->
+    <div class="glass-panel p-6 sm:p-10 md:p-12 rounded-3xl border border-outline-variant/40 bg-white/95 shadow-sm">
+      <article class="prose lg:prose-lg max-w-none prose-slate prose-headings:font-heading prose-headings:text-deep-charcoal prose-headings:font-bold prose-a:text-electric-blue prose-a:font-semibold hover:prose-a:underline prose-strong:text-deep-charcoal prose-img:rounded-2xl">
+        <blockquote>
+<p><strong>TL;DR:</strong> Project managers at 20–150 person agencies routinely burn 4 to 6 hours every Friday afternoon pinging engineers, designers, and account leads in Slack to assemble a Monday leadership status sheet. You can eliminate manual status chasing by running a scheduled <strong>Google Apps Script</strong> rollup every Friday at 3:00 PM that queries overdue tasks, completed milestones, and budget burn directly from Asana, Jira, and your Google Sheets capacity planner, scores each account's Red/Amber/Green health deterministically, sends a two-minute exception review to each PM in Slack, and posts a single Monday 8:00 AM executive digest.</p>
+</blockquote>
+<p>Every Friday around 2:30 PM, delivery operations slow down across most mid-sized agencies.</p>
+<p>A senior project manager opens a master status workbook, checks 18 active client rows, and realizes half of them have not been touched since last Monday. Over the next two hours, she sends 14 direct messages in Slack asking the same variations of <em>&quot;Did the client approve staging?&quot;</em>, <em>&quot;Are we still tracking to Tuesday's sprint?&quot;</em>, and <em>&quot;Why are 11 tasks still sitting in Review?&quot;</em></p>
+<p>By 5:15 PM, three leads have replied with wall-of-text paragraphs, two designers are already offline for the weekend, and the PM is copy-pasting half-verified updates into a spreadsheet cell so the partners have something to read at Monday's 9:00 AM delivery standup.</p>
+<p>Most firms respond by buying an async standup bot or scheduling a mandatory 4:00 PM Friday sync. Standup bots just move the annoyance into a scheduled Slack prompt that creatives start ignoring by week three, and another Friday meeting destroys deep-work time. The underlying issue is that status already exists inside your task boards, sprint trackers, and staffing sheets—nobody wired an automated pipeline to extract and verify it.</p>
+<hr>
+<h2>Why Weekly Agency Status Reporting Fails</h2>
+<p>Across 20 to 150 person digital agencies, creative studios, and technical consultancies, the Friday afternoon status chase repeats for four mechanical reasons:</p>
+<ol>
+<li><strong>Duplicate Data Entry Across Execution and Reporting Layers:</strong> Delivery teams update tickets in Jira, move cards in Asana, and log hours against budgets in Google Sheets or Harvest. Leadership, however, asks for a separate weekly narrative inside a status deck or summary tab. Asking humans to re-type work they already logged in a PM tool guarantees stale reporting.</li>
+<li><strong>Narrative Bias Hides Budget and Timeline Drift:</strong> When account managers write free-text summaries under Friday time pressure, <code>&quot;Waiting on client assets&quot;</code> often masks a project that has already burned 88% of its scoped hours with three milestones left. Without hard quantitative thresholds attached to the text, leadership spots margin erosion two weeks too late.</li>
+<li><strong>Siloed Tooling (Asana + Jira + Capacity Sheets):</strong> Creative and strategy leads live in Asana, engineering teams work in Jira, and utilization lives in a Google Sheets capacity grid. No single native dashboard reads across all three systems without forcing every contributor into a $50/seat PSA suite.</li>
+<li><strong>Raw Ticket Dumps Noise Out Executive Signal:</strong> Turning on a native Jira-to-Slack or Asana-to-Slack connector simply blasts channels with every micro-status change. Within 48 hours, leadership mutes the channel, and the PM goes right back to manual DMs.</li>
+</ol>
+<hr>
+<h2>Quantifying the Friday Status Tax</h2>
+<p>Chasing status feels like a minor coordination habit until you measure the time across an entire delivery team. Below is the weekly and monthly overhead for a <strong>45-person agency managing 18 active client projects</strong> across 4 project managers, 1 delivery director, and 12 discipline leads:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Weekly Reporting Step</th>
+<th style="text-align:left">Manual Effort (Per Week)</th>
+<th style="text-align:left">Monthly Hours Lost</th>
+<th style="text-align:left">Common Failure Mode</th>
+<th style="text-align:left">Automated Rollup Timing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>PMs auditing Asana &amp; Jira boards</strong></td>
+<td style="text-align:left">1.5 hrs (across 4 PMs)</td>
+<td style="text-align:left">6.5 hrs / mo</td>
+<td style="text-align:left">Missed overdue subtasks buried in sprints</td>
+<td style="text-align:left"><strong>8 seconds</strong> (Parallel API fetch)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Chasing leads in Slack DMs for context</strong></td>
+<td style="text-align:left">2.0 hrs (across 4 PMs)</td>
+<td style="text-align:left">8.7 hrs / mo</td>
+<td style="text-align:left">Late Friday replies missed before Monday</td>
+<td style="text-align:left"><strong>0 mins</strong> (Exception-only PM prompt)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Leads replying &amp; switching context</strong></td>
+<td style="text-align:left">2.5 hrs (across 12 leads)</td>
+<td style="text-align:left">10.8 hrs / mo</td>
+<td style="text-align:left">Broken engineering/design flow Friday PM</td>
+<td style="text-align:left"><strong>10 mins total</strong> (Review Red/Amber only)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Formatting master status doc &amp; Monday prep</strong></td>
+<td style="text-align:left">1.5 hrs (PMs + Director)</td>
+<td style="text-align:left">6.5 hrs / mo</td>
+<td style="text-align:left">Optimistic &quot;Green&quot; flags hiding burn risk</td>
+<td style="text-align:left"><strong>2 seconds</strong> (Slack Block Kit + Sheet log)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Total Status Reporting Overhead</strong></td>
+<td style="text-align:left"><strong>7.5 hrs / wk</strong></td>
+<td style="text-align:left"><strong>32.5 hrs / mo</strong></td>
+<td style="text-align:left"><strong>Stale Monday leadership visibility</strong></td>
+<td style="text-align:left"><strong>~15 seconds runtime + exception review</strong></td>
+</tr>
+</tbody>
+</table>
+<p>At a conservative blended internal rate of $110/hour, burning 32.5 hours every month just to ask <em>&quot;where does this project stand?&quot;</em> costs roughly <strong>$42,900 per year</strong> in non-billable drag—before accounting for late scope-creep catches.</p>
+<hr>
+<h2>System Architecture: Deterministic Friday-to-Monday Digest Pipeline</h2>
+<p>Instead of asking humans to summarize their own week from memory, invert the workflow. Let a background script compile the facts on Friday afternoon, apply deterministic Red/Amber/Green (RAG) rules, ask PMs to add one-line context <em>only</em> on flagged accounts, and post a crisp executive digest at 8:00 AM Monday.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;Friday 3:00 PM Cron Trigger\n(Google Apps Script)&quot;] --&gt; B[&quot;Read Active Roster &amp; Projects\n(Google Sheets Capacity Workbook)&quot;]
+    B --&gt; C[&quot;Fetch Weekly Delta via REST\n(Asana Tasks + Jira JQL Sprint/Blockers)&quot;]
+    C --&gt; D[&quot;Deterministic RAG Scoring Engine\n(Burn % vs. Schedule % + Overdue Count)&quot;]
+    D --&gt; E[&quot;Write Snapshot Row to Weekly_Status_Log\n(Historical Audit Trail in Sheets)&quot;]
+    E --&gt; F{&quot;Status == RED or AMBER?&quot;}
+    F -- &quot;Yes (Exception)&quot; --&gt; G[&quot;DM Assigned PM in Slack\n(2-Min Context Note via Modal/Thread)&quot;]
+    F -- &quot;No (GREEN)&quot; --&gt; H[&quot;Auto-Approve Summary\n(Zero PM Interruption)&quot;]
+    G --&gt; I[&quot;Monday 8:00 AM Executive Trigger&quot;]
+    H --&gt; I
+    I --&gt; J[&quot;Post Bad-News-First Digest to #leadership-delivery\n(Red -&gt; Amber -&gt; Green Count)&quot;]
+</code></pre>
+<h3>Why Deterministic Scoring Beats Pure LLM Summaries</h3>
+<p>Many teams wire an AI bot straight to Slack or Jira and ask it to write weekly executive summaries. When an LLM reads unstructured ticket chatter, it frequently smooths over bad news, invents progress based on comment volume, or buries a missed deadline inside polite prose.</p>
+<p>Keep the scoring deterministic and use code for the math:</p>
+<ul>
+<li><strong>RED (<code>At Risk</code>):</strong> Budget hours consumed exceeds timeline elapsed by <strong>&gt;15 percentage points</strong> (<code>burnPct - schedulePct &gt; 0.15</code>), <strong>or</strong> 3+ milestone tasks are overdue by &gt;48 hours, <strong>or</strong> an active ticket carries a <code>Blocked</code> label for &gt;3 days.</li>
+<li><strong>AMBER (<code>Watch</code>):</strong> Budget burn exceeds schedule elapsed by <strong>5 to 15 percentage points</strong>, <strong>or</strong> 1–2 milestone tasks are overdue, <strong>or</strong> the project has zero completed tasks logged in the last 5 business days.</li>
+<li><strong>GREEN (<code>On Track</code>):</strong> Burn tracks within 5% of schedule, zero overdue milestones, and active movement in the current sprint.</li>
+</ul>
+<p>When a project scores <strong>GREEN</strong>, the PM does zero manual writing on Friday. When it scores <strong>RED</strong> or <strong>AMBER</strong>, the script sends a Slack DM showing the exact numbers (<code>84% hours burned, 60% timeline elapsed, 2 overdue Asana tasks</code>) and requests a two-sentence recovery note before Monday at 7:30 AM.</p>
+<hr>
+<h2>Core Engineering Implementation (Google Apps Script)</h2>
+<p>If your agency already runs on Google Workspace, you do not need another $20/seat standup app or a dedicated workflow middleware subscription to aggregate Asana, Jira, and Sheets. A single <strong>Google Apps Script</strong> project bound to your capacity workbook gives you native <code>SpreadsheetApp</code> access, time-driven triggers, <code>PropertiesService</code> secret storage, and <code>UrlFetchApp</code> for REST calls.</p>
+<p>If you have not normalized your <code>Projects</code> and <code>Allocations</code> tabs yet, start with the schema outlined in our <a href="/blog/agency-capacity-planning-architecture/">Google Apps Script capacity planning architecture guide</a>. Once your workbook holds <code>Project_ID</code>, <code>Client</code>, <code>PM_Slack_ID</code>, <code>Asana_Project_GID</code>, <code>Jira_Project_Key</code>, <code>Budget_Hours</code>, <code>Hours_Used</code>, <code>Start_Date</code>, and <code>End_Date</code>, the rollup script reads directly from that single source of truth.</p>
+<p>Below is the production Friday collector and Monday Slack Block Kit digest builder:</p>
+<pre><code class="language-javascript">/**
+ * Friday 3:00 PM Rollup Collector &amp; Monday 8:00 AM Leadership Digest
+ * Aggregates Google Sheets burn math, Asana task completion/overdue counts,
+ * and Jira sprint blockers without manual Friday chasing.
+ */
+function runFridayStatusCollector() {
+  const props = PropertiesService.getScriptProperties();
+  const ss = SpreadsheetApp.openById(props.getProperty(&quot;CAPACITY_SHEET_ID&quot;));
+  const projectsSheet = ss.getSheetByName(&quot;Projects&quot;);
+  const logSheet = ss.getSheetByName(&quot;Weekly_Status_Log&quot;);
+
+  const rows = projectsSheet.getDataRange().getValues();
+  const headers = rows.shift();
+  const idx = indexMap_(headers);
+
+  const asanaToken = props.getProperty(&quot;ASANA_PAT&quot;);
+  const jiraAuth = props.getProperty(&quot;JIRA_BASIC_AUTH&quot;); // base64(email:api_token)
+  const jiraDomain = props.getProperty(&quot;JIRA_DOMAIN&quot;);
+  const slackToken = props.getProperty(&quot;SLACK_BOT_TOKEN&quot;);
+
+  const now = new Date();
+  const weekKey = Utilities.formatDate(now, Session.getScriptTimeZone(), &quot;yyyy-'W'ww&quot;);
+  const logRows = [];
+
+  for (const row of rows) {
+    if (String(row[idx.Status]).trim() !== &quot;Active&quot;) continue;
+
+    const projectId = String(row[idx.Project_ID]);
+    const client = String(row[idx.Client]);
+    const projectName = String(row[idx.Project_Name]);
+    const pmSlackId = String(row[idx.PM_Slack_ID]).trim();
+    const asanaGid = String(row[idx.Asana_Project_GID] || &quot;&quot;).trim();
+    const jiraKey = String(row[idx.Jira_Project_Key] || &quot;&quot;).trim();
+
+    const budgetHrs = Number(row[idx.Budget_Hours]) || 0;
+    const usedHrs = Number(row[idx.Hours_Used]) || 0;
+    const burnPct = budgetHrs &gt; 0 ? usedHrs / budgetHrs : 0;
+    const schedulePct = computeScheduleElapsed_(row[idx.Start_Date], row[idx.End_Date], now);
+
+    const asanaMetrics = asanaGid
+      ? fetchAsanaMetrics_(asanaToken, asanaGid, now)
+      : { completed7d: 0, overdue: 0 };
+
+    const jiraMetrics = jiraKey
+      ? fetchJiraBlockers_(jiraDomain, jiraAuth, jiraKey)
+      : { blockedCount: 0, done7d: 0 };
+
+    const rag = scoreProjectRag_(burnPct, schedulePct, asanaMetrics, jiraMetrics);
+
+    logRows.push([
+      weekKey,
+      projectId,
+      client,
+      projectName,
+      pmSlackId,
+      rag.level,
+      Math.round(burnPct * 100),
+      Math.round(schedulePct * 100),
+      asanaMetrics.completed7d + jiraMetrics.done7d,
+      asanaMetrics.overdue,
+      jiraMetrics.blockedCount,
+      rag.reason,
+      &quot;&quot; // PM_Exception_Note (filled before Monday 8:00 AM if RED/AMBER)
+    ]);
+
+    if (rag.level !== &quot;GREEN&quot; &amp;&amp; pmSlackId) {
+      sendPmExceptionPrompt_(slackToken, pmSlackId, {
+        client,
+        projectName,
+        rag,
+        burnPct,
+        schedulePct,
+        overdue: asanaMetrics.overdue,
+        blocked: jiraMetrics.blockedCount
+      });
+    }
+  }
+
+  if (logRows.length &gt; 0) {
+    const startRow = logSheet.getLastRow() + 1;
+    logSheet.getRange(startRow, 1, logRows.length, logRows[0].length).setValues(logRows);
+  }
+}
+
+function scoreProjectRag_(burnPct, schedulePct, asana, jira) {
+  const burnDelta = burnPct - schedulePct;
+  const reasons = [];
+
+  if (burnDelta &gt; 0.15) reasons.push(`Burn +${Math.round(burnDelta * 100)}% ahead of schedule`);
+  if (asana.overdue &gt;= 3) reasons.push(`${asana.overdue} overdue Asana tasks`);
+  if (jira.blockedCount &gt; 0) reasons.push(`${jira.blockedCount} blocked Jira issues`);
+
+  if (burnDelta &gt; 0.15 || asana.overdue &gt;= 3 || jira.blockedCount &gt;= 2) {
+    return { level: &quot;RED&quot;, reason: reasons.join(&quot;; &quot;) };
+  }
+
+  if (burnDelta &gt; 0.05 || asana.overdue &gt; 0 || jira.blockedCount === 1 || (asana.completed7d + jira.done7d === 0)) {
+    if (burnDelta &gt; 0.05 &amp;&amp; reasons.length === 0) reasons.push(`Burn +${Math.round(burnDelta * 100)}% vs timeline`);
+    if (asana.overdue &gt; 0 &amp;&amp; asana.overdue &lt; 3) reasons.push(`${asana.overdue} overdue Asana task(s)`);
+    if (asana.completed7d + jira.done7d === 0) reasons.push(&quot;0 tasks closed in 7d&quot;);
+    return { level: &quot;AMBER&quot;, reason: reasons.join(&quot;; &quot;) };
+  }
+
+  return { level: &quot;GREEN&quot;, reason: &quot;Burn and milestone velocity within guardrails&quot; };
+}
+
+function fetchAsanaMetrics_(token, projectGid, now) {
+  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const todayIso = Utilities.formatDate(now, &quot;UTC&quot;, &quot;yyyy-MM-dd&quot;);
+
+  const url = `https://app.asana.com/api/1.0/projects/${projectGid}/tasks?opt_fields=completed,completed_at,due_on&amp;limit=100`;
+  const res = UrlFetchApp.fetch(url, {
+    headers: { Authorization: `Bearer ${token}` },
+    muteHttpExceptions: true
+  });
+  const body = JSON.parse(res.getContentText() || &quot;{}&quot;);
+  const tasks = body.data || [];
+
+  let completed7d = 0;
+  let overdue = 0;
+  for (const t of tasks) {
+    if (t.completed &amp;&amp; t.completed_at &amp;&amp; t.completed_at &gt;= sevenDaysAgo) {
+      completed7d++;
+    } else if (!t.completed &amp;&amp; t.due_on &amp;&amp; t.due_on &lt; todayIso) {
+      overdue++;
+    }
+  }
+  return { completed7d, overdue };
+}
+
+function fetchJiraBlockers_(domain, basicAuth, projectKey) {
+  const jqlBlocked = encodeURIComponent(`project = &quot;${projectKey}&quot; AND statusCategory != Done AND (flagged = Impediment OR labels = blocked)`);
+  const jqlDone = encodeURIComponent(`project = &quot;${projectKey}&quot; AND statusCategory = Done AND resolved &gt;= -7d`);
+
+  const headers = { Authorization: `Basic ${basicAuth}`, Accept: &quot;application/json&quot; };
+  const blockedRes = UrlFetchApp.fetch(`https://${domain}/rest/api/3/search/jql?jql=${jqlBlocked}&amp;maxResults=50`, { headers, muteHttpExceptions: true });
+  const doneRes = UrlFetchApp.fetch(`https://${domain}/rest/api/3/search/jql?jql=${jqlDone}&amp;maxResults=50`, { headers, muteHttpExceptions: true });
+
+  const blockedData = JSON.parse(blockedRes.getContentText() || &quot;{}&quot;);
+  const doneData = JSON.parse(doneRes.getContentText() || &quot;{}&quot;);
+  return {
+    blockedCount: (blockedData.issues || []).length,
+    done7d: (doneData.issues || []).length
+  };
+}
+
+function postMondayLeadershipDigest() {
+  const props = PropertiesService.getScriptProperties();
+  const ss = SpreadsheetApp.openById(props.getProperty(&quot;CAPACITY_SHEET_ID&quot;));
+  const logSheet = ss.getSheetByName(&quot;Weekly_Status_Log&quot;);
+  const channelId = props.getProperty(&quot;LEADERSHIP_SLACK_CHANNEL_ID&quot;);
+  const slackToken = props.getProperty(&quot;SLACK_BOT_TOKEN&quot;);
+
+  const rows = logSheet.getDataRange().getValues();
+  rows.shift(); // remove header
+  if (rows.length === 0) return;
+
+  // Use the most recent logged weekKey from Friday's collector
+  const targetWeek = rows[rows.length - 1][0];
+  const weekRows = rows.filter(r =&gt; r[0] === targetWeek);
+
+  const reds = weekRows.filter(r =&gt; r[5] === &quot;RED&quot;);
+  const ambers = weekRows.filter(r =&gt; r[5] === &quot;AMBER&quot;);
+  const greens = weekRows.filter(r =&gt; r[5] === &quot;GREEN&quot;);
+
+  const lines = [
+    `*Monday Delivery Digest (${targetWeek})* — ${weekRows.length} Active Accounts`,
+    `• *RED:* ${reds.length}  |  *AMBER:* ${ambers.length}  |  *GREEN:* ${greens.length}\n`
+  ];
+
+  const formatItem = (r) =&gt; {
+    const note = r[12] ? `\n   _PM Note:_ ${r[12]}` : &quot;&quot;;
+    return `• *${r[2]} — ${r[3]}* (Burn: ${r[6]}% vs Sched: ${r[7]}% | ${r[11]})${note}`;
+  };
+
+  if (reds.length &gt; 0) {
+    lines.push(&quot;*🔴 Immediate Attention Required*&quot;);
+    reds.forEach(r =&gt; lines.push(formatItem(r)));
+    lines.push(&quot;&quot;);
+  }
+  if (ambers.length &gt; 0) {
+    lines.push(&quot;*🟡 Watch List*&quot;);
+    ambers.forEach(r =&gt; lines.push(formatItem(r)));
+    lines.push(&quot;&quot;);
+  }
+  lines.push(`*🟢 On Track (${greens.length} accounts):* ${greens.map(r =&gt; r[2]).join(&quot;, &quot;) || &quot;None&quot;}`);
+
+  UrlFetchApp.fetch(&quot;https://slack.com/api/chat.postMessage&quot;, {
+    method: &quot;post&quot;,
+    contentType: &quot;application/json&quot;,
+    headers: { Authorization: `Bearer ${slackToken}` },
+    payload: JSON.stringify({ channel: channelId, text: lines.join(&quot;\n&quot;) }),
+    muteHttpExceptions: true
+  });
+}
+
+function sendPmExceptionPrompt_(slackToken, pmSlackId, info) {
+  const text = [
+    `*${info.rag.level} Flag:* ${info.client} — ${info.projectName}`,
+    `• *Metrics:* ${Math.round(info.burnPct * 100)}% hours burned vs. ${Math.round(info.schedulePct * 100)}% schedule elapsed (${info.overdue} overdue, ${info.blocked} blocked)`,
+    `• *Trigger:* ${info.rag.reason}`,
+    `Please drop a 1-2 line recovery note in the \`Weekly_Status_Log\` sheet before Monday 7:30 AM.`
+  ].join(&quot;\n&quot;);
+
+  UrlFetchApp.fetch(&quot;https://slack.com/api/chat.postMessage&quot;, {
+    method: &quot;post&quot;,
+    contentType: &quot;application/json&quot;,
+    headers: { Authorization: `Bearer ${slackToken}` },
+    payload: JSON.stringify({ channel: pmSlackId, text: text }),
+    muteHttpExceptions: true
+  });
+}
+
+function computeScheduleElapsed_(startVal, endVal, now) {
+  const start = new Date(startVal).getTime();
+  const end = new Date(endVal).getTime();
+  if (!start || !end || end &lt;= start) return 0;
+  return Math.max(0, Math.min(1, (now.getTime() - start) / (end - start)));
+}
+
+function indexMap_(headers) {
+  const map = {};
+  headers.forEach((h, i) =&gt; { map[String(h).trim()] = i; });
+  return map;
+}
+</code></pre>
+<h3>Guarding API Limits and Pagination</h3>
+<p>For agencies with large Asana projects (100+ active tasks), follow Asana's <code>next_page.offset</code> cursor inside <code>fetchAsanaMetrics_</code> so overdue tasks on page two are never dropped. Similarly, if your firm runs 30+ simultaneous client retainers, cache task counts in <code>Weekly_Status_Log</code> and batch-write the entire array with a single <code>setValues()</code> call rather than writing row by row inside the loop.</p>
+<hr>
+<h2>Comparison: 4 Ways to Automate Weekly Slack Status Reports</h2>
+<p>Agency COOs usually test one of four paths before landing on a durable reporting rhythm. Here is how they compare on cost, accuracy, and team adoption:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Evaluation Criterion</th>
+<th style="text-align:left">Native Slack Workflow Builder</th>
+<th style="text-align:left">Slack Standup / AI Bots (Geekbot, Troopr, Tickr)</th>
+<th style="text-align:left">Enterprise PSA Dashboards (Kantata, Scoro)</th>
+<th style="text-align:left">Deterministic Apps Script + Slack Digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Incremental Software Cost</strong></td>
+<td style="text-align:left">$0 (Included in Slack Pro+)</td>
+<td style="text-align:left">$3 – $10 / user / mo</td>
+<td style="text-align:left">$40 – $60 / user / mo</td>
+<td style="text-align:left"><strong>$0 incremental licensing</strong> (Google Workspace)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Cross-Tool Truth (Asana + Jira + Sheets)</strong></td>
+<td style="text-align:left">None (Manual form text only)</td>
+<td style="text-align:left">Partial (Usually 1 tool or chat-only)</td>
+<td style="text-align:left">High (Only if 100% of team adopts the PSA)</td>
+<td style="text-align:left"><strong>Full API + Capacity Sheet integration</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Risk Detection Accuracy</strong></td>
+<td style="text-align:left">Self-reported (High bias)</td>
+<td style="text-align:left">LLM summary (Can mask margin drift)</td>
+<td style="text-align:left">Deterministic (Requires clean timesheets)</td>
+<td style="text-align:left"><strong>Deterministic RAG thresholds on real hours</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>PM &amp; Lead Time Burden</strong></td>
+<td style="text-align:left">High (Must fill prompt every Friday)</td>
+<td style="text-align:left">Moderate (Weekly bot nagging)</td>
+<td style="text-align:left">High (Daily time/status hygiene)</td>
+<td style="text-align:left"><strong>Zero effort on Green accounts; 2 mins on Red/Amber</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Client Channel Safety</strong></td>
+<td style="text-align:left">Manual copy-paste</td>
+<td style="text-align:left">Risk of posting raw ticket dumps</td>
+<td style="text-align:left">Separate client portal</td>
+<td style="text-align:left"><strong>Strict internal <code>#leadership-delivery</code> routing</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Standup bots work well for small 8-person engineering squads sharing daily blockers. Once your delivery team crosses 20 people running hybrid Asana strategy boards, Jira dev sprints, and Google Sheets utilization models, a deterministic script connecting those exact sources outperforms another chat bot asking people what they did all week.</p>
+<hr>
+<h2>Proven Field Results: 17 Teams, 37 People, ~590 Hours Saved Monthly</h2>
+<p>Automated status extraction works best when it reads straight from the same operational backbone that handles staffing and CRM handoffs. On an enterprise deployment engineered across <strong>17 distinct teams and 37 people via our extended network</strong>, consolidating fragmented spreadsheets, manual status coordination, and cross-tool reconciliation into automated Google Workspace workflows recovered <strong>~16 hours per person every month (~590 hours/month org-wide)</strong>.</p>
+<p>Instead of spending Friday afternoons pinging teammates for spreadsheet updates and Monday mornings reconciling conflicting numbers, delivery leaders start the week looking at the same verified Red/Amber/Green exception list—leaving creative and engineering staff focused on client work.</p>
+<hr>
+<h2>4-Phase Rollout Blueprint (2 Weeks)</h2>
+<p>You can replace your manual Friday status routine inside 10 business days without forcing your team to learn new software:</p>
+<h3>Phase 1: Standardize External IDs and RAG Rules (Days 1–2)</h3>
+<p>Add two columns (<code>Asana_Project_GID</code>, <code>Jira_Project_Key</code>) and <code>PM_Slack_ID</code> to the <code>Projects</code> tab of your capacity workbook. Agree on three strict numerical thresholds for <code>RED</code> and <code>AMBER</code> with your Head of Delivery and CFO so status colors reflect objective math rather than individual PM optimism. If your CRM handoff still creates projects manually, wire up our <a href="/blog/automating-closed-won-crm-handoff/">idempotent Closed-Won provisioning flow</a> so those external IDs populate automatically on day one of every new account.</p>
+<h3>Phase 2: Deploy the Read-Only Collector Script (Days 3–5)</h3>
+<p>Create a <code>Weekly_Status_Log</code> tab and deploy <code>runFridayStatusCollector()</code> on a Friday 3:00 PM time-driven trigger. For the first Friday, route all Slack DMs to a single <code>#ops-sandbox</code> channel so you can verify that burn math, overdue Asana tasks, and Jira blockers match what PMs see on their boards.</p>
+<h3>Phase 3: Enable the PM Exception Loop (Week 2, Days 1–3)</h3>
+<p>Switch <code>sendPmExceptionPrompt_()</code> to message the assigned PM directly on Friday afternoon whenever an account scores <code>RED</code> or <code>AMBER</code>. Keep <code>GREEN</code> accounts completely silent so PMs immediately feel the payoff of clean board hygiene during the week.</p>
+<h3>Phase 4: Turn On the Monday 8:00 AM Leadership Digest (Week 2, Days 4–5)</h3>
+<p>Schedule <code>postMondayLeadershipDigest()</code> for Monday at 8:00 AM in <code>#leadership-delivery</code>. Format the output strictly <strong>bad news first</strong> (<code>RED</code> accounts at the top, <code>AMBER</code> below, and a single-line roll call of <code>GREEN</code> accounts at the bottom). Within two Mondays, cancel your recurring status-prep meeting and use the saved time exclusively to unblock the <code>RED</code> projects.</p>
+<p>If you want a senior systems engineer to audit your reporting bottlenecks and ship your first automated digest inside 14 days, <a href="/services/">review our 2-Week Workflow &amp; Capacity Audit</a> or <a href="/contact/">book a diagnostic call</a>.</p>
+<hr>
+<h2>Frequently Asked Questions</h2>
+<h3>Should automated Slack status digests run on Friday afternoon or Monday morning?</h3>
+<p>Split the workflow into two triggers: run the data collection and PM exception check on <strong>Friday at 3:00 PM</strong>, and post the leadership rollup on <strong>Monday at 8:00 AM</strong>. Collecting on Friday captures work while the week is still fresh and gives PMs a clean window to add recovery notes on Red or Amber accounts before leadership reviews the digest Monday morning.</p>
+<h3>Why use deterministic rules instead of an LLM to score project health in Slack?</h3>
+<p>LLMs excel at polishing prose, but letting a language model decide whether an account is &quot;On Track&quot; or &quot;At Risk&quot; based on Slack or ticket chatter frequently hides budget overruns behind optimistic comments. Compute <code>RED</code>/<code>AMBER</code>/<code>GREEN</code> deterministically from hard numbers—hours burned versus timeline elapsed, overdue milestones, and blocked Jira issues—and reserve human or AI text strictly for explaining the recovery plan.</p>
+<h3>Can an automated Slack report aggregate both Asana and Jira into one digest?</h3>
+<p>Yes. Store both <code>Asana_Project_GID</code> and <code>Jira_Project_Key</code> on each row of your central <code>Projects</code> sheet. A single Google Apps Script function can query Asana's REST API and Jira's JQL search endpoint in parallel, merge completed task counts and blockers per client account, and output one unified Slack message without requiring your team to buy a heavy <a href="/blog/anti-bloated-psa-guide/">PSA software suite</a>.</p>
+<h3>Should automated weekly status reports be posted directly into client Slack Connect channels?</h3>
+<p>No. Never route automated raw ticket counts, internal burn percentages, or Jira blocker flags directly into a client-facing Slack channel. Keep the Monday digest strictly inside an internal <code>#leadership-delivery</code> channel, and let account leads share curated milestone summaries with clients separately.</p>
+<hr>
+<h2>Next Step: Audit Last Friday's Slack History</h2>
+<p>Open Slack and count how many DMs and channel threads your project managers sent last Friday between 1:00 PM and 5:00 PM asking for task updates, plus the hours spent formatting Monday morning's status sheet. If that total exceeds three hours across your team, you already have the exact business case to automate the entire pipeline inside Google Workspace.</p>
+<p>When you are ready to replace manual status chasing with deterministic weekly rollups, <a href="/services/">explore CaulHaus Services</a> or <a href="/contact/">contact us</a> to schedule your 2-Week Audit.</p>
+
+      </article>
+
+      <!-- Author Bio Footer Box -->
+      <div class="mt-14 pt-8 border-t border-outline-variant/40 flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-[#FAF8F4] p-6 rounded-2xl border border-outline-variant/50">
+        <img src="/assets/images/alex_herbstman.jpg" alt="Alex Herbstman" width="56" height="56" class="w-14 h-14 rounded-full object-cover object-top border-2 border-[#B44C27]/40 shadow-sm shrink-0">
+        <div class="space-y-1">
+          <h4 class="font-headline-sm text-sm font-bold text-deep-charcoal">Written by Alex Herbstman</h4>
+          <p class="text-xs text-slate-gray font-light leading-relaxed">
+            Systems architect and founder of CaulHaus. Alex engineers custom Google Workspace capacity engines, CRM closed-won pipelines, and delivery automations for 20–150 person agencies and consultancies.
+          </p>
+        </div>
+      </div>
+
+      <!-- Article Bottom CTA -->
+      <div class="mt-10 p-8 rounded-2xl bg-gradient-to-r from-deep-charcoal to-slate-900 text-white shadow-md text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-6">
+        <div class="space-y-2">
+          <span class="font-mono-label text-[11px] text-primary-fixed-dim uppercase tracking-wider font-bold block">OPERATIONAL BLUEPRINT</span>
+          <h4 class="font-headline-sm text-base md:text-lg font-bold text-white">
+            Need to replace fragile spreadsheets in your agency?
+          </h4>
+          <p class="text-xs text-slate-300 font-light max-w-md">
+            Our 2-Week Workflow &amp; Capacity Audit diagnoses your delivery bottlenecks and deploys your first working automation prototype.
+          </p>
+        </div>
+        <a href="/contact/?area=Audit" class="shrink-0 bg-electric-blue text-white px-6 py-3 rounded-xl font-body-md text-xs font-semibold hover:bg-electric-blue/90 transition-all shadow-md active:scale-95">
+          Request an Audit
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Mermaid.js Client-Side Diagram Renderer -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#F2E7DF',
+      primaryTextColor: '#1C1917',
+      primaryBorderColor: '#B44C27',
+      lineColor: '#2D6A4F',
+      secondaryColor: '#E8F2EC',
+      tertiaryColor: '#FFFEFA',
+      fontSize: '14px',
+      fontFamily: 'Inter, system-ui, sans-serif'
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    // Find all markdown pre > code blocks with language-mermaid
+    const codeBlocks = document.querySelectorAll('pre code.language-mermaid');
+    if (codeBlocks.length === 0) return;
+
+    for (const code of codeBlocks) {
+      const pre = code.parentElement;
+      const diagramContent = code.textContent;
+      
+      const container = document.createElement('div');
+      container.className = 'mermaid my-8 flex justify-center bg-[#FAF8F4] p-6 rounded-2xl border border-[#D5CEC2] shadow-xs overflow-x-auto';
+      container.textContent = diagramContent;
+      
+      pre.replaceWith(container);
+    }
+
+    try {
+      await mermaid.run({ querySelector: '.mermaid' });
+    } catch (err) {
+      console.error('Mermaid render error:', err);
+    }
+  });
+</script>
+
+<!-- Table Styling & Polish Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Wrap tables in responsive horizontal scroll wrappers with styled headers
+    const tables = document.querySelectorAll('article table');
+    tables.forEach(table => {
+      table.classList.add('w-full', 'text-left', 'border-collapse', 'my-6', 'text-sm');
+      
+      const wrapper = document.createElement('div');
+      wrapper.className = 'overflow-x-auto my-8 rounded-2xl border border-slate-200/80 bg-white shadow-xs p-1';
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+
+      // Style table header
+      const ths = table.querySelectorAll('th');
+      ths.forEach(th => {
+        th.classList.add('bg-slate-100/80', 'text-deep-charcoal', 'font-bold', 'px-4', 'py-3', 'border-b', 'border-slate-200', 'text-xs', 'uppercase', 'tracking-wider');
+      });
+
+      // Style table rows & cells
+      const trs = table.querySelectorAll('tbody tr');
+      trs.forEach((tr, idx) => {
+        if (idx % 2 === 1) tr.classList.add('bg-slate-50/50');
+        const tds = tr.querySelectorAll('td');
+        tds.forEach(td => {
+          td.classList.add('px-4', 'py-3.5', 'border-b', 'border-slate-100', 'text-slate-700');
+        });
+      });
+    });
+
+    // Style TL;DR and callout blockquotes
+    const blockquotes = document.querySelectorAll('article blockquote');
+    blockquotes.forEach(bq => {
+      bq.classList.add('bg-[#F2E7DF]/70', 'border-l-4', 'border-electric-blue', 'p-5', 'rounded-r-xl', 'my-8', 'shadow-xs', 'not-italic', 'text-deep-charcoal');
+    });
+  });
+</script>
+
+  </main>
+
+  
+
+  <!-- Footer -->
+  <footer class="bg-deep-charcoal border-t border-slate-800/60 w-full mt-section-padding text-white">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 px-grid-margin py-16 max-w-container-max-width mx-auto">
+      <div class="col-span-1 sm:col-span-2 lg:col-span-2 space-y-4">
+        <a href="/" class="inline-block font-headline-sm text-headline-md font-black text-white hover:text-primary-fixed-dim transition-colors">
+          CAULHAUS
+        </a>
+        <p class="font-body-md text-sm text-slate-300 max-w-sm normal-case leading-relaxed">
+          Custom capacity planning, resource allocation, and sales-to-delivery automations inside Google Workspace &amp; existing tools.
+        </p>
+        <p class="font-body-md text-xs text-slate-400 max-w-xs normal-case">
+          &copy; 2026 Caul Haus Group, Inc. All rights reserved.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h4 class="font-mono-label text-xs text-slate-400 uppercase tracking-wider mb-4 font-semibold">Solutions</h4>
+        <ul class="space-y-3">
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/automation/">Capacity &amp; Delivery Systems</a></li>
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/marketing/">Sales-to-Delivery &amp; CRM</a></li>
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/services/">How We Work &amp; Scope</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h4 class="font-mono-label text-xs text-slate-400 uppercase tracking-wider mb-4 font-semibold">Company</h4>
+        <ul class="space-y-3">
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors text-primary-fixed-dim font-bold opacity-100" href="/blog/">Articles &amp; Guides</a></li>
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/projects/">Case Study &amp; Results</a></li>
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/about/">About Us</a></li>
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/contact/">Request an Audit</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h4 class="font-mono-label text-xs text-slate-400 uppercase tracking-wider mb-4 font-semibold">Legal &amp; Trust</h4>
+        <ul class="space-y-3">
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/privacy/">Privacy Policy</a></li>
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/terms/">Terms of Service</a></li>
+          <li><a class="font-body-md text-sm text-slate-200 hover:text-primary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="/accessibility/">Accessibility Statement</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Formal Legal & Third-Party Trademark Disclaimer Sub-Footer -->
+    <div class="border-t border-slate-800/80 px-grid-margin py-8 max-w-container-max-width mx-auto text-xs text-slate-400 leading-relaxed space-y-2.5">
+      <p>
+        <strong class="text-slate-300">Third-Party Trademark &amp; Non-Affiliation Disclaimers:</strong> Google Workspace, Google Sheets, Google Apps Script, Google Drive, Google Cloud, and Gmail are trademarks of Google LLC. Slack, HubSpot, Salesforce, Asana, Jira, Linear, ClickUp, Airtable, Monday.com, Stripe, and QuickBooks are registered trademarks of their respective owners. CaulHaus (Caul Haus Group, Inc.) is an independent delivery engineering studio and systems architecture practice. CaulHaus is not affiliated with, sponsored by, endorsed by, or certified by Google LLC, Alphabet Inc., Salesforce, HubSpot, or any other mentioned company.
+      </p>
+      <p>
+        <strong class="text-slate-300">Performance &amp; Metrics Notice:</strong> Any operational benchmarks, illustrative hours saved, or return-on-investment examples reflect historical estimates from specific engagements and are not a guarantee of identical performance. Actual results vary based on team adoption, tool stack, and scope.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu toggle & Scroll Reveal script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      if (mobileMenuBtn && mobileMenu && menuIcon) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuIcon.textContent = isHidden ? 'menu' : 'close';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      // Services Dropdown JS Controller with 200ms Grace Period, Keyboard & Tap Support
+      const sDropdown = document.getElementById('services-dropdown');
+      const sDropdownBtn = document.getElementById('services-btn');
+      const sDropdownMenu = document.getElementById('services-menu');
+      const sDropdownArrow = document.getElementById('services-arrow');
+
+      if (sDropdown && sDropdownBtn && sDropdownMenu) {
+        let closeTimeout = null;
+
+        function openMenu() {
+          if (closeTimeout) clearTimeout(closeTimeout);
+          sDropdownMenu.classList.remove('opacity-0', 'pointer-events-none', 'invisible', 'translate-y-1');
+          sDropdownMenu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+          sDropdownBtn.setAttribute('aria-expanded', 'true');
+          if (sDropdownArrow) sDropdownArrow.classList.add('rotate-180');
+        }
+
+        function closeMenu(immediate = false) {
+          if (closeTimeout) clearTimeout(closeTimeout);
+          const doClose = () => {
+            sDropdownMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            sDropdownMenu.classList.add('opacity-0', 'pointer-events-none', 'invisible', 'translate-y-1');
+            sDropdownBtn.setAttribute('aria-expanded', 'false');
+            if (sDropdownArrow) sDropdownArrow.classList.remove('rotate-180');
+          };
+          if (immediate) {
+            doClose();
+          } else {
+            closeTimeout = setTimeout(doClose, 200);
+          }
+        }
+
+        sDropdown.addEventListener('mouseenter', openMenu);
+        sDropdown.addEventListener('mouseleave', () => closeMenu(false));
+
+        sDropdownBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = sDropdownMenu.classList.contains('opacity-100');
+          if (isOpen) {
+            closeMenu(true);
+          } else {
+            openMenu();
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!sDropdown.contains(e.target)) {
+            closeMenu(true);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (sDropdownMenu.classList.contains('opacity-100')) {
+              closeMenu(true);
+              sDropdownBtn.focus();
+            }
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+              mobileMenu.classList.add('hidden');
+              if (menuIcon) menuIcon.textContent = 'menu';
+              if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.focus();
+              }
+            }
+          }
+        });
+      }
+
+      // Scroll-Reveal Intersection Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.05,
+        rootMargin: '0px 0px 40px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach((el) => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>

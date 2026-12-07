@@ -77,6 +77,7 @@ Connects delivery completion directly to billing and revenue operations:
 ---
 
 ## 5. High-Intent Technical Guides & Reference Architecture
+- **Killing the Friday Afternoon Status Chase: Automated Weekly Slack Status Reports:** https://caulhaus.com/blog/killing-friday-slack-status-chase/ — Scheduled Friday 3:00 PM Google Apps Script collector aggregating Asana tasks, Jira JQL sprint blockers, and Google Sheets burn math into deterministic Red/Amber/Green scoring, exception-only PM Slack prompts, and Monday 8:00 AM bad-news-first leadership digests.
 - **Automating the Closed-Won Handoff: HubSpot to Asana and Jira:** https://caulhaus.com/blog/automating-closed-won-crm-handoff/ — Idempotent HubSpot `Closed-Won` stage-gate and Google Apps Script webhook architecture provisioning Google Drive folder trees, Asana project templates, Jira Epics, Slack kickoff channels, and `Projects` capacity rows with zero duplicate boards.
 - **Agency Capacity Planning Architecture in Google Apps Script:** https://caulhaus.com/blog/agency-capacity-planning-architecture/ — Detailed engineering architecture covering normalized `Roster`/`Projects`/`Allocations` tabs, batch `getValues()`/`setValues()` array calculations, `LockService` concurrency protection, Google Calendar PTO deduction, and Slack overload alerts.
 - **The Anti-Bloated-PSA Guide:** https://caulhaus.com/blog/anti-bloated-psa-guide/ — Why 20–150 person agencies abandon $40–$60/seat PSA software for custom Google Workspace capacity engines and 3-year TCO comparisons.
